@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.netlify/
+.env
+*.log
+_og-template.html
