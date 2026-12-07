@@ -168,8 +168,6 @@ h1 em { font-style: normal;
 .topics { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
 .chip { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--or-300);
   border: 1px solid rgba(240, 138, 28, .42); background: rgba(240, 138, 28, .09); }
-.speaker { font-size: 14px; color: var(--g-500); }
-.speaker strong { color: #fff; font-weight: 700; }
 
 /* ---------- Tarjeta ---------- */
 .card { position: relative; border-radius: 30px; padding: clamp(24px, 3.4vw, 40px);
