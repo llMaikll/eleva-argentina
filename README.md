@@ -2,6 +2,9 @@
 
 Página de inscripción (HTML, CSS y JavaScript, sin dependencias) que guarda cada registro en una hoja de Google Sheets. Todo gratis: GitHub, Netlify y Google.
 
+- Diseño y documentación: [Figma](https://www.figma.com/design/kXlLQ9CbA1ZhWtnOh6Wg1T/Formulario-eleva-ARGENTINA)
+- **Guía completa hasta pruebas de usabilidad y salida en línea:** [`docs/GUIA-PASO-A-PASO.md`](docs/GUIA-PASO-A-PASO.md)
+
 **No necesitas una base de datos aparte.** La hoja de Google Sheets es la base de datos del evento y se descarga como Excel cuando quieras (Archivo > Descargar > Microsoft Excel .xlsx).
 
 ```
@@ -13,6 +16,8 @@ eleva-argentina/
 ├── netlify.toml      Seguridad (CSP) y caché para Netlify
 ├── apps-script/
 │   └── Code.gs       Código que recibe las inscripciones en Google Sheets
+├── docs/
+│   └── GUIA-PASO-A-PASO.md   De VS Code a las pruebas de usabilidad y la salida en línea
 └── assets/           Logo, favicons, imagen para redes y fuentes (sin Google Fonts)
 ```
 

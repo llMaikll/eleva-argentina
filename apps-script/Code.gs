@@ -78,7 +78,7 @@ function doPost(e) {
 
     if (name.length < 3 || name.split(' ').filter(Boolean).length < 2) return json_({ ok: false, error: 'invalid-name' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json_({ ok: false, error: 'invalid-email' });
-    if (digits_(phone).length < 9) return json_({ ok: false, error: 'invalid-phone' });
+    if (digits_(phone).length < 10) return json_({ ok: false, error: 'invalid-phone' });
     if (reason.length < 15) return json_({ ok: false, error: 'invalid-reason' });
 
     const sheet = getSheet_();
