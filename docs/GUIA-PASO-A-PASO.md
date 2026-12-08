@@ -79,7 +79,7 @@ Objetivo: comprobar que una persona nueva se inscribe sola, rápido y sin dudas.
 
 **Preparación (30 min)**
 - Usa el sitio de Netlify con una hoja de prueba (no la real).
-- Consigue 5 a 8 personas parecidas al público: de Argentina o que conozcan el contexto, interesadas en marca personal o IA, que no hayan visto la página. Mezcla: 3 Android, 2 iPhone, 2 computador.
+- Consigue 5 a 8 personas parecidas al público: de Argentina o que conozcan el contexto, que no hayan visto la página. Mezcla: 3 Android, 2 iPhone, 2 computador.
 - Prepara una hoja para anotar: persona, dispositivo, ¿completó?, tiempo, errores, comentarios.
 
 **Sesión (15 min por persona, por videollamada con pantalla compartida)**
