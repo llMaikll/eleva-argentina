@@ -20,10 +20,20 @@ const STATES = ['Pendiente', 'Ganador', 'Reserva', 'Descartado'];
 
 const LIMITS = { name: 80, email: 120, phone: 24, reason: 500, utm: 80 };
 
+// Protección contra envíos automáticos o masivos.
+const MIN_FILL_MS = 3000;      // un formulario llenado en menos de 3 s no es de una persona
+const MAX_PER_MINUTE = 30;     // inscripciones aceptadas por minuto, en total
+const MAX_ROWS = 5000;         // tope de filas, para que nadie pueda llenar la hoja
+
 /** Ejecuta esta función UNA vez desde el editor para preparar la hoja. */
 function setup() {
   SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone(TIMEZONE);
   const sheet = getSheet_();
+  // No borra nada si ya hay inscripciones guardadas.
+  if (sheet.getLastRow() > 1) {
+    safeAlert_('La hoja ya tiene inscripciones. No se borró nada.');
+    return;
+  }
   sheet.clear();
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
     .setFontWeight('bold').setBackground('#F08A1C').setFontColor('#0C0C0E')
@@ -71,17 +81,29 @@ function doPost(e) {
       return json_({ ok: false, error: 'bad-json' });
     }
 
+    // Bots: campo trampa lleno o formulario enviado demasiado rápido.
+    // Se responde "ok" para no darles pistas, pero no se guarda nada.
+    if (clean_(data.website, 200) || !(Number(data.t) >= MIN_FILL_MS)) return json_({ ok: true });
+
+    // Límite de envíos por minuto.
+    const cache = CacheService.getScriptCache();
+    const bucket = 'rl-' + Math.floor(Date.now() / 60000);
+    const count = Number(cache.get(bucket) || 0);
+    if (count >= MAX_PER_MINUTE) return json_({ ok: false, error: 'busy' });
+    cache.put(bucket, String(count + 1), 120);
+
     const name = clean_(data.name, LIMITS.name);
     const email = clean_(data.email, LIMITS.email).toLowerCase();
     const phone = clean_(data.phone, LIMITS.phone);
     const reason = clean_(data.reason, LIMITS.reason);
 
-    if (name.length < 3 || name.split(' ').filter(Boolean).length < 2) return json_({ ok: false, error: 'invalid-name' });
+    if (name.length < 3 || name.split(' ').filter(function (w) { return w.length >= 2; }).length < 2) return json_({ ok: false, error: 'invalid-name' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json_({ ok: false, error: 'invalid-email' });
     if (digits_(phone).length < 10) return json_({ ok: false, error: 'invalid-phone' });
     if (reason.length < 15) return json_({ ok: false, error: 'invalid-reason' });
 
     const sheet = getSheet_();
+    if (sheet.getLastRow() > MAX_ROWS) return json_({ ok: false, error: 'full' });
 
     // Evita inscripciones repetidas con el mismo correo.
     const last = sheet.getLastRow();
@@ -116,7 +138,7 @@ function doPost(e) {
 
 /** Respuesta de comprobación al abrir la URL en el navegador. */
 function doGet() {
-  return json_({ ok: true, service: 'eleva-argentina', total: Math.max(getSheet_().getLastRow() - 1, 0) });
+  return json_({ ok: true, service: 'eleva-argentina' });
 }
 
 /* ------------------------------ utilidades ------------------------------ */
